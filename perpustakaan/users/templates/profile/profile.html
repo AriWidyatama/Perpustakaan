@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block content %}
+
+{% if role == 'operator' %}
+  {% include 'navbar/operator_navbar.html' %}
+
+{% else %}
+  {% include 'navbar/users_navbar.html' %}
+
+{% endif %}
+
+<div class="main-content">
+    <h1>Profile</h1>
+    <div class="detail-container">
+        <div class="flex-container">
+            <div class="book-details">
+                <h3><strong>Username:</strong> {{ user.username }}</h3>
+                <h3><strong>First name:</strong> {{ user.first_name|default:"-" }}</h3>
+                <h3><strong>Last Name:</strong> {{ user.last_name|default:"-" }}</h3>
+                <h3><strong>Email:</strong> {{ user.email|default:"-" }}</h3>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="{% url 'buku:daftar' %}" class="btn btn-secondary">Kembali</a>
+            <a href="{% url 'users:edit' %}" class="btn btn-warning">Edit</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home Page
+{% endblock %}
+
+{% block content %}
+
+{% if role == 'operator' %}
+  {% include 'navbar/operator_navbar.html' %}
+
+{% elif role == 'users' %}
+  {% include 'navbar/users_navbar.html' %}
+
+{% else %}
+  {% include 'navbar/login_navbar.html' %}
+
+{% endif %}
+
+<div class="main-content">
+    <h1>Daftar Buku</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <div class="top-section d-flex justify-content-between align-items-center">
+        <form method="GET" action="." class="search-form">
+            <input type="text" name="q" placeholder="Cari buku..." value="{{ request.GET.q }}">
+            <button type="submit" class="btn btn-secondary">Cari</button>
+        </form>
+    </div>
+    <div class="button-container">
+      {% if role == 'operator' %}
+          <a href="{% url 'buku:tambah' %}" class="btn btn-primary shadow-sm">
+            <i class="fa fa-solid fa-plus"></i> Tambah Data
+          </a>
+      {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+          <thead class="thead-dark text-center">
+            <tr>
+              <th>Gambar</th>
+              <th>Judul Buku</th>
+              <th>Penulis</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for bk in buku %}
+              <tr class="align-middle">
+                <td class="text-center">
+                    {% if bk.gambar %}
+                        <img src="{{ bk.gambar.url }}" width="50">
+                    {% endif %}
+                </td>
+                <td>{{ bk.judul }}</td>
+                <td>{{ bk.penulis }}</td>
+                <td>
+                    <a href="{% url 'buku:detail' bk.id %}" class="btn btn-primary btn-sm">Detail</a>
+
+                    {% if role == 'operator' %}
+                        <a href="{% url 'buku:edit' bk.id %}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{% url 'buku:hapus' bk.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus buku ini?');">Hapus</a>
+
+                    {% else %}
+                        <a href="{% url 'buku:tambah_peminjaman' bk.id %}" class="btn btn-warning btn-sm" onclick="return confirm('Apakah Anda yakin ingin meninjam buku ini?');">Pinjam</a>
+                        
+                    {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Tidak ada buku tersedia</td>
+                </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+ </div>
+{% endblock %}

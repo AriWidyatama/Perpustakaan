@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Detail Page
+{% endblock %}
+
+{% block content %}
+
+{% if role == 'operator' %}
+  {% include 'navbar/operator_navbar.html' %}
+
+{% else %}
+  {% include 'navbar/users_navbar.html' %}
+
+{% endif %}
+
+<div class="main-content">
+    <h1>Detail Buku</h1>
+    <div class="detail-container">
+        <div class="flex-container">
+            {% if buku.gambar %}
+                <img src="{{ buku.gambar.url }}" alt="Gambar Buku" class="book-image">
+            {% endif %}
+            
+            <div class="book-details">
+                <h2>{{ buku.judul }}</h2>
+                <p><strong>Penulis:</strong> {{ buku.penulis }}</p>
+                <p><strong>Tahun Terbit:</strong> {{ buku.tahun_terbit }}</p>
+                <p><strong>Stok:</strong> {{ buku.stok }}</p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="{% url 'buku:daftar' %}" class="btn btn-secondary">Kembali</a>
+            
+            {% if role == 'operator' %}
+                <a href="{% url 'buku:edit' buku.id %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'buku:hapus' buku.id %}" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus buku ini?');">Hapus</a>
+            {% else %}
+                <a href="{% url 'buku:tambah_peminjaman' buku.id %}" class="btn btn-warning" onclick="return confirm('Apakah Anda yakin ingin meninjam buku ini?');">Pinjam</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

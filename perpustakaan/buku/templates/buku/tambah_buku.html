@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Create Page
+{% endblock %}
+
+{% block content %}
+
+{% include 'navbar/operator_navbar.html' %}
+
+<div class="form-content">
+    <h1>Tambah Buku</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="button-group">
+            <a href="{% url 'buku:daftar' %}" class="btn btn-secondary">Kembali</a>
+            <button type="submit" class="btn btn-success">Simpan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

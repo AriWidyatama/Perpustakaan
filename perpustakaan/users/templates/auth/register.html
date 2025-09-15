@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block content %}
+<div class="form-content">
+    <h1>Register</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="button-group">
+            <a href="{% url 'buku:daftar' %}" class="btn btn-secondary">Kembali</a>
+            <button type="submit" class="btn btn-success">Register</button>
+        </div>
+    </form>
+    <p style="text-align: center;">
+        <a href="{% url 'users:login' %}">Sudah punya akun? Login</a>
+    </p>
+</div>
+{% endblock %}

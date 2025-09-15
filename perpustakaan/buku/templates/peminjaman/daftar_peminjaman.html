@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Peminjaman
+{% endblock %}
+
+{% block content %}
+
+{% if role == 'operator' %}
+  {% include 'navbar/operator_navbar.html' %}
+
+{% else %}
+  {% include 'navbar/users_navbar.html' %}
+
+{% endif %}
+
+<div class="main-content">
+    <h1>Daftar Peminjaman</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <div class="top-section d-flex justify-content-between align-items-center">
+        <form method="GET" action="{% url 'buku:daftar_peminjaman' %}" class="combined-form">
+            
+            <input type="text" name="q" placeholder="Cari buku..." value="">
+            <div class="status-group">
+                <select name="status">
+                    <option value="">-- Semua Status --</option>
+                    <option value="dipinjam" {% if current_status == 'dipinjam' %}selected{% endif %}>Dipinjam</option>
+                    <option value="dikembalikan" {% if current_status == 'dikembalikan' %}selected{% endif %}>Dikembalikan</option>
+                    <option value="tidak_tersedia" {% if current_status == 'tidak tersedia' %}selected{% endif %}>Tidak Tersedia</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-secondary">Cari</button>
+        </form>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+          <thead class="thead-dark text-center">
+            <tr>
+            {% if role == 'operator' %}
+              <th>User</th>
+            {% endif %}
+              <th>Judul Buku</th>
+              <th>Status</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanggal Dikembalikan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pinjam in peminjaman %}
+              <tr class="align-middle">
+                {% if role == 'operator' %}
+                <td>{{ pinjam.user }}</td>
+                {% endif %}
+                <td>
+                    <a href="{% url 'buku:detail' pinjam.buku.id %}">
+                        {{ pinjam.buku }}
+                    </a>
+                </td>
+                <td class="status-{{ pinjam.status }}">
+                  {{ pinjam.get_status_display }}
+                </td>
+                <td>{{ pinjam.tanggal_pinjam }}</td>
+                <td>{{ pinjam.tanggal_kembali }}</td>
+                <td>
+                    {% if pinjam.status == 'dipinjam' %}
+                        {% if role == 'operator' %}
+                            <a href="{% url 'buku:aksi_peminjaman' pinjam.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus peminjaman ini karena buku hilang atau rusak?');">Hapus</a>
+
+                        {% else %}
+                            <a href="{% url 'buku:aksi_peminjaman' pinjam.id %}" class="btn btn-warning btn-sm" onclick="return confirm('Apakah Anda yakin ingin mengembalikan buku ini?');">Kembalikan</a>
+                        {% endif %}
+                    {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Tidak Peminjaman Yang Dilakukan</td>
+                </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+ </div>
+{% endblock %}

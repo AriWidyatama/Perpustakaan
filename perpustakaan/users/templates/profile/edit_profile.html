@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit profile
+{% endblock %}
+
+{% block content %}
+
+{% if role == 'operator' %}
+  {% include 'navbar/operator_navbar.html' %}
+
+{% else %}
+  {% include 'navbar/users_navbar.html' %}
+
+{% endif %}
+
+<div class="form-content">
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <h1>Edit Profile</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        <div class="button-group">
+            <button type="submit" name="save_profile" class="btn btn-success">Simpan Profile</button>
+        </div>
+    </form>
+
+    <h1>Ganti Password</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ password_form.as_p }}
+        <div class="button-group">
+            <button type="submit" name="change_password" class="btn btn-success">Ganti Password</button>
+        </div>
+    </form>
+    <div>
+        <br><a href="{% url 'users:lihat' %}" class="btn btn-secondary">Kembali</a>
+    </div>
+</div>
+{% endblock %}

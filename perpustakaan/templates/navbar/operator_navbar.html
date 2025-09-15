@@ -1,0 +1,20 @@
+<nav class="navbar">
+    <a href="" class="navbar-brand">Perpustakaan</a>
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a href="{% url 'buku:daftar' %}" class="nav-link">Daftar Buku</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'buku:tambah' %}" class="nav-link">Tambah Buku</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'buku:daftar_peminjaman' %}" class="nav-link">Daftar Peminjaman</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'users:lihat' %}" class="nav-link">Profile</a>
+        </li>
+        <li class="nav-item">
+            <a href="{% url 'users:logout' %}" class="nav-link">Logout</a>
+        </li>
+    </ul>
+</nav>

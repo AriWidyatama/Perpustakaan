@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% block content %}
+    
+    {% endblock %}
+</body>
+<script>
+    // Ambil elemen pesan
+    const messages = document.querySelector('.messages');
+
+    // Jika elemen pesan ada di halaman
+    if (messages) {
+        // Atur timer untuk menghilangkan pesan setelah 3 detik (3000 milidetik)
+        setTimeout(() => {
+            messages.style.display = 'none';
+        }, 5000);
+    }
+</script>
+</html>

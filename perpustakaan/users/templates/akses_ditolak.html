@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Akses Ditolak{% endblock %}
+
+{% block content %}
+<div style="text-align:center; margin-top:50px;">
+    <h1 style="color:red;">🚫 Akses Ditolak</h1>
+    <h2>Anda tidak memiliki izin untuk mengakses halaman ini.</h2>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <a href="{% url 'buku:daftar' %}" 
+       style="display:inline-block; margin-top:20px; padding:10px 20px; 
+              background-color:#007bff; color:white; text-decoration:none; 
+              border-radius:5px;">
+        ⬅️ Kembali ke Dashboard
+    </a>
+</div>
+{% endblock %}
